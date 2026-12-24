@@ -1,0 +1,23 @@
+{
+  "actorKeyValueStoreSchemaVersion": 1,
+  "title": "Grants.gov Opportunity Monitor Storage",
+  "description": "Run summary metadata and persistent opportunity diff state.",
+  "collections": {
+    "runSummary": {
+      "title": "Run Summary",
+      "description": "Execution metrics, per-watchlist counts, skipped unchanged counts, and billing event totals.",
+      "key": "RUN_SUMMARY",
+      "contentTypes": [
+        "application/json"
+      ]
+    },
+    "grantState": {
+      "title": "Grant Diff State",
+      "description": "Map of opportunityId to content SHA-256 hash and timestamps used for Only New or Changed diffing.",
+      "key": "GRANT_STATE",
+      "contentTypes": [
+        "application/json"
+      ]
+    }
+  }
+}

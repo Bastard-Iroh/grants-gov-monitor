@@ -1,0 +1,17 @@
+{
+  "name": "grants-gov-monitor",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Monitor new and updated federal grant opportunities from the official Grants.gov API with stateful diff mode, multi-watchlist filtering, and optional synopsis enrichment.",
+  "author": "Dylan Hersch",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.4.2"
+  }
+}

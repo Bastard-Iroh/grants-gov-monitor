@@ -1,0 +1,244 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": true,
+    "required": [],
+    "properties": {
+      "opportunityId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Opportunity ID"
+      },
+      "opportunityNumber": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Opportunity Number"
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Title"
+      },
+      "agencyCode": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Agency Code"
+      },
+      "agencyName": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Agency Name"
+      },
+      "status": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Status"
+      },
+      "openDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Open Date"
+      },
+      "closeDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Close Date"
+      },
+      "daysUntilClose": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "title": "Days Until Close"
+      },
+      "docType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Document Type"
+      },
+      "alnList": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "title": "ALN / CFDA List",
+        "items": {
+          "type": "string"
+        }
+      },
+      "fundingCategories": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "title": "Funding Categories",
+        "items": {
+          "type": "string"
+        }
+      },
+      "eligibilities": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "title": "Eligibilities",
+        "items": {
+          "type": "string"
+        }
+      },
+      "fundingInstruments": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "title": "Funding Instruments",
+        "items": {
+          "type": "string"
+        }
+      },
+      "awardCeiling": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Award Ceiling (USD)"
+      },
+      "awardFloor": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Award Floor (USD)"
+      },
+      "estimatedTotalFunding": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Estimated Total Funding (USD)"
+      },
+      "synopsis": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Synopsis"
+      },
+      "opportunityUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Grants.gov URL"
+      },
+      "matchedWatchlists": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "title": "Matched Watchlists",
+        "items": {
+          "type": "string"
+        }
+      },
+      "changeType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Change Type"
+      },
+      "fetchedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Fetched At (ISO-8601)"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "opportunityNumber",
+          "title",
+          "agencyName",
+          "status",
+          "openDate",
+          "closeDate",
+          "daysUntilClose",
+          "awardCeiling",
+          "changeType",
+          "opportunityUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "opportunityNumber": {
+            "label": "Opportunity #",
+            "format": "text"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "agencyName": {
+            "label": "Agency",
+            "format": "text"
+          },
+          "status": {
+            "label": "Status",
+            "format": "text"
+          },
+          "openDate": {
+            "label": "Open Date",
+            "format": "text"
+          },
+          "closeDate": {
+            "label": "Close Date",
+            "format": "text"
+          },
+          "daysUntilClose": {
+            "label": "Days Left",
+            "format": "number"
+          },
+          "awardCeiling": {
+            "label": "Award Ceiling ($)",
+            "format": "number"
+          },
+          "changeType": {
+            "label": "Change",
+            "format": "text"
+          },
+          "opportunityUrl": {
+            "label": "Grants.gov Link",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

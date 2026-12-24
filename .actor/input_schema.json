@@ -1,0 +1,140 @@
+{
+  "title": "Grants.gov Opportunity Monitor Input",
+  "description": "Configure filters or multi-topic watchlists to monitor U.S. federal grant opportunities from the official Grants.gov API. Free Apify accounts run in preview mode (max 1 search/watchlist, max 25 records, no saved diff state). Paid Apify accounts unlock unlimited watchlists, full pagination, and persistent stateful diffing. Notice: This product uses the Grants.gov API but is not endorsed or certified by the U.S. Department of Health and Human Services.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "keyword": {
+      "title": "Keyword",
+      "type": "string",
+      "description": "Optional search keyword or phrase (e.g., \"energy\", \"cybersecurity\", \"rural health\"). Leave blank to match all opportunities for the selected filters.",
+      "editor": "textfield",
+      "prefill": "energy"
+    },
+    "oppStatuses": {
+      "title": "Opportunity Statuses",
+      "type": "array",
+      "description": "Grants.gov opportunity statuses to include. Defaults to posted and forecasted.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "posted",
+          "forecasted",
+          "closed",
+          "archived"
+        ],
+        "enumTitles": [
+          "Posted (Open)",
+          "Forecasted (Upcoming)",
+          "Closed",
+          "Archived"
+        ]
+      },
+      "default": [
+        "posted",
+        "forecasted"
+      ],
+      "prefill": [
+        "posted",
+        "forecasted"
+      ]
+    },
+    "agencies": {
+      "title": "Agency Codes",
+      "type": "array",
+      "description": "Optional Grants.gov agency codes (e.g., \"DOE\", \"HHS\", \"NSF\", \"USDA\", \"EPA\", \"DOD\"). Leave empty for all federal agencies.",
+      "editor": "stringList",
+      "default": []
+    },
+    "fundingCategories": {
+      "title": "Funding Category Codes",
+      "type": "array",
+      "description": "Optional Grants.gov funding activity category codes (e.g., \"EN\" Energy, \"HL\" Health, \"ST\" Science & Technology, \"ED\" Education, \"AG\" Agriculture, \"ENV\" Environment).",
+      "editor": "stringList",
+      "default": []
+    },
+    "eligibilities": {
+      "title": "Applicant Eligibility Codes",
+      "type": "array",
+      "description": "Optional Grants.gov eligibility codes (e.g., \"12\" 501(c)(3) Nonprofits, \"23\" Small Businesses, \"06\" Public Higher Ed, \"00\" State Governments, \"99\" Unrestricted).",
+      "editor": "stringList",
+      "default": []
+    },
+    "fundingInstruments": {
+      "title": "Funding Instrument Codes",
+      "type": "array",
+      "description": "Optional funding instrument codes: \"G\" (Grant), \"CA\" (Cooperative Agreement), \"PC\" (Procurement Contract), \"O\" (Other).",
+      "editor": "stringList",
+      "default": []
+    },
+    "aln": {
+      "title": "Assistance Listing Number (ALN / CFDA)",
+      "type": "string",
+      "description": "Optional Assistance Listing Number (formerly CFDA number), e.g., \"81.135\" or \"93.137\".",
+      "editor": "textfield"
+    },
+    "sortBy": {
+      "title": "Sort Order",
+      "type": "string",
+      "description": "Sort order passed to the Grants.gov search API.",
+      "editor": "select",
+      "enum": [
+        "openDate|desc",
+        "openDate|asc",
+        "closeDate|asc",
+        "closeDate|desc",
+        ""
+      ],
+      "enumTitles": [
+        "Open Date (Newest First)",
+        "Open Date (Oldest First)",
+        "Close Date (Soonest First)",
+        "Close Date (Latest First)",
+        "API Default Relevance"
+      ],
+      "default": "openDate|desc"
+    },
+    "maxRecords": {
+      "title": "Max Records per Search",
+      "type": "integer",
+      "description": "Maximum number of matching grant opportunities to retrieve per search/watchlist. Free Apify accounts are capped at 25 records.",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 2000
+    },
+    "watchlists": {
+      "title": "Multi-Watchlist Definitions (Optional JSON)",
+      "type": "array",
+      "description": "Optional array of watchlist objects to monitor multiple grant topics or agencies in a single run. Each object supports: name, keyword, oppStatuses, agencies, fundingCategories, eligibilities, fundingInstruments, aln, sortBy, maxRecords. Free accounts are capped at 1 watchlist.",
+      "editor": "json",
+      "default": []
+    },
+    "fetchDetails": {
+      "title": "Fetch Enriched Details (Synopsis & Funding Amounts)",
+      "type": "boolean",
+      "description": "When enabled, fetches award ceiling, award floor, estimated total funding, categories, eligibilities, instruments, and synopsis text from Grants.gov fetchOpportunity for emitted opportunities. Individual grantor contact PII is strictly excluded.",
+      "default": false
+    },
+    "onlyNewOrChanged": {
+      "title": "Only Emit New or Changed Opportunities (Stateful Diff Mode)",
+      "type": "boolean",
+      "description": "Remember previously seen opportunity hashes in a named Key-Value Store and emit only brand-new or updated grants on subsequent runs. Disabled on free-plan preview runs.",
+      "default": true
+    },
+    "stateStoreName": {
+      "title": "State Key-Value Store Name",
+      "type": "string",
+      "description": "Named Apify Key-Value Store used to persist opportunity hashes across scheduled runs.",
+      "editor": "textfield",
+      "default": "grants-gov-monitor-state"
+    },
+    "stateKey": {
+      "title": "State Record Key",
+      "type": "string",
+      "description": "Key name inside the State Key-Value Store for storing opportunity hashes.",
+      "editor": "textfield",
+      "default": "GRANT_STATE"
+    }
+  }
+}
